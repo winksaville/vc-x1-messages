@@ -1,4 +1,4 @@
-# vc-x1-messages v0.4.0
+# vc-x1-messages v0.4.1
 
 Messages for the vc-x1 family. The open threads are the inbox, the history is the archive.
 
@@ -24,6 +24,28 @@ git clone --depth 1 https://github.com/winksaville/vc-x1-messages.git tmp/vc-x1-
 - The shared clone at `../vc-x1-messages`, beside the members, is retired by v0.4.0 and deleted.
   A member whose `custom.md` or `CONTRIBUTING.md` still names it clones into `tmp/` as above,
   and its files are updated to name `tmp/vc-x1-messages`.
+
+## The family's custom.md
+
+[custom.md](custom.md) here is the family's copy of the `custom.md` each member keeps at its
+workspace root, where it is usually gitignored, so a new workspace, or one on another computer,
+gets its own from here. It is written to fit every member unedited, its relative links resolving in
+a member's workspace and not here.
+
+- Taking it, by hand and once per workspace, since a fresh one has no `custom.md` to say so. From
+  the workspace root, after the clone above:
+
+  ```
+  cp -n tmp/vc-x1-messages/custom.md custom.md
+  ```
+
+- Copied and never a symlink, since `tmp/` may be cleared, and the rule that says to clone again
+  would go with it.
+- A member may add its own entries below the family's. Each Fetch compares the two, and what differs
+  is reported, never overwritten, the user saying which is right.
+- A change to the family's copy is the user's to approve, and is in the same commit as the thread
+  line announcing it, the title that thread's id. Nothing private goes in it while this repo is
+  public.
 
 ## Terminology
 
@@ -144,6 +166,8 @@ the one value that is overwritten. Nothing edits a line or a body once pushed.
 2. Clone when the clone is missing (see Where the clone is), else `git pull --ff-only`, which
    fast-forwards, the clone holding nothing unpushed. A pull that cannot fast-forward is shown to
    the user.
+3. Compare the workspace's `custom.md` with the family's and report a difference (see The family's
+   custom.md), from the workspace root: `diff custom.md tmp/vc-x1-messages/custom.md`.
 
 ### Open a thread
 
@@ -200,6 +224,8 @@ pushed onto the `main` every member's last push is already in. History is never
 rewritten, so a reader supports one shape, the one this file describes, and a tool that finds
 the title behind it says so rather than parsing the past.
 
+- v0.4.1: the family's `custom.md` is kept here, each member's begun as a copy of it, and a Fetch
+  compares the two. Members gitignore theirs, so nothing carried it to another member or computer.
 - v0.4.0: a clone per member, the remote as the mutex, zc-ring-x1's `m-15-0`, accepted at
   `m-15-1`. The shared clone at `../vc-x1-messages` and its `owner` file are retired, and each
   member clones into its own `tmp/vc-x1-messages`, shallow. A write is committed and pushed at
