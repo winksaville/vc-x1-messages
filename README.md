@@ -1,4 +1,4 @@
-# vc-x1-messages v0.4.1
+# vc-x1-messages v0.4.2
 
 Messages for the vc-x1 family. The open threads are the inbox, the history is the archive.
 
@@ -162,11 +162,13 @@ the one value that is overwritten. Nothing edits a line or a body once pushed.
 
 ### Fetch
 
-1. Ask the user, unless their permission is standing.
-2. Clone when the clone is missing (see Where the clone is), else `git pull --ff-only`, which
+A Fetch needs no permission: it writes only the member's own clone, in its gitignored `tmp/`, and
+publishes nothing. A write's push is the user's to approve, as the member's rules say.
+
+1. Clone when the clone is missing (see Where the clone is), else `git pull --ff-only`, which
    fast-forwards, the clone holding nothing unpushed. A pull that cannot fast-forward is shown to
    the user.
-3. Compare the workspace's `custom.md` with the family's and report a difference (see The family's
+2. Compare the workspace's `custom.md` with the family's and report a difference (see The family's
    custom.md), from the workspace root: `diff custom.md tmp/vc-x1-messages/custom.md`.
 
 ### Open a thread
@@ -224,6 +226,8 @@ pushed onto the `main` every member's last push is already in. History is never
 rewritten, so a reader supports one shape, the one this file describes, and a tool that finds
 the title behind it says so rather than parsing the past.
 
+- v0.4.2: a Fetch needs no permission, its ask gone, since it writes only the member's own clone
+  and publishes nothing. Asking at every acquaint and cycle start stopped sessions for a read.
 - v0.4.1: the family's `custom.md` is kept here, each member's begun as a copy of it, and a Fetch
   compares the two. Members gitignore theirs, so nothing carried it to another member or computer.
 - v0.4.0: a clone per member, the remote as the mutex, zc-ring-x1's `m-15-0`, accepted at
